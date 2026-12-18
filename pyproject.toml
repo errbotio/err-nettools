@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "errbot-plugin-nettools"
+version = "0.1.0"
+description = "Errbot plugin to query info about IPs, networks and domain names."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "dnspython>=2.9.2",
+    "IPy>=1.2",
+    "whois>=1.20240129.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "errbot>=6.2.1",
+    "pre-commit>=4.0",
+    "pytest>=9.0",
+    "ruff>=0.15.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/errbotio/err-nettools"
+Repository = "https://github.com/errbotio/err-nettools"
+
+[project.entry-points."errbot.plugins"]
+nettools = "nettools:Nettools"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+nettools = ["*.plug", "rbls.txt", "templates/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

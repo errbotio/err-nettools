@@ -6,7 +6,7 @@ Module = nettools
 Description = various network query tools
 
 [Python]
-Version=2+
+Version = 3
 
 [Errbot]
-min = 4.0.0
+min = 6.1.0
