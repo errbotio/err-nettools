@@ -21,7 +21,6 @@ except ImportError:
     GeoIP = None
 
 
-FLAGS = "http://media.xfire.com/images/flags/%s.gif"
 RESULT = """\
      City: %(city)s [%(postal_code)s]
    Region: %(region_name)s [%(region)s]
